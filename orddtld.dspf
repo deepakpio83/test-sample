@@ -1,0 +1,40 @@
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R SCRN1
+     A                                      CF03(03 'Exit')
+     A                                  1  2'ORDDTLR'
+     A                                      COLOR(WHT)
+     A                                  1 35'Programmers.ai'
+     A                                      COLOR(WHT)
+     A                                  1 70DATE
+     A                                      EDTCDE(Y)
+     A                                      COLOR(WHT)
+     A            USERNM        10A  O  2  2COLOR(WHT)
+     A                                  2 33'Order Detail Report'
+     A                                      COLOR(WHT)
+     A                                  2 70TIME
+     A                                      COLOR(WHT)
+     A                                 10 15'Customer Number :'
+     A            SCUSNUM        5Y 0B 10 34EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  50                                  DSPATR(RI)
+     A  50                                  DSPATR(PC)
+     A  49                                  COLOR(RED)
+     A                                 10 41'(Blank for all Customer)'
+     A                                      DSPATR(HI)
+     A                                 11 15'Order Date Range:'
+     A            SDATEFR        8Y 0B 11 34EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  51                                  DSPATR(RI)
+     A  51                                  DSPATR(PC)
+     A  48                                  COLOR(RED)
+     A                                 11 43'-'
+     A            SDATETO        8Y 0B 11 45EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  52                                  DSPATR(RI)
+     A  52                                  DSPATR(PC)
+     A  47                                  COLOR(RED)
+     A                                 12 34'MMDDYYYY'
+     A                                 12 45'MMDDYYYY'
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(RED)
+     A            MSG1          50A  O 24  2DSPATR(HI)

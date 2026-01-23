@@ -1,0 +1,126 @@
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R ITMSFL                    SFL
+     A  56                                  SFLNXTCHG
+     A            SITMOPT        1A  B  8  3
+     A  40                                  DSPATR(RI)
+     A  40                                  DSPATR(PC)
+     A            SITMNUM        5Y 0O  8  9EDTCDE(Z)
+     A            SITMDES       30A  O  8 16
+     A            SITMQTY        5Y 0O  8 47EDTCDE(Z)
+     A            SITMPRC        5Y 0O  8 53EDTCDE(Z)
+     A********************************************************
+     A          R ITMCTL                    SFLCTL(ITMSFL)
+     A                                      SFLSIZ(12)
+     A                                      SFLPAG(11)
+     A                                      CF03(03 'Exit')
+     A                                      CF12(12 'Cancel')
+     A                                      CF06(06 'Add')
+     A                                      OVERLAY
+     A  51                                  SFLDSP
+     A  52                                  SFLDSPCTL
+     A  53                                  SFLCLR
+     A N54                                  SFLEND(*MORE)
+     A            SFLRCD1        4S 0H      SFLRCDNBR
+     A            CURCSRPOS      5S 0H      SFLSCROLL
+     A                                  1  2'ITMMNTR'
+     A                                      COLOR(WHT)
+     A                                  1 35'Programmers.ai'
+     A                                      COLOR(WHT)
+     A                                  1 70DATE
+     A                                      EDTCDE(Y)
+     A                                      COLOR(WHT)
+     A            USERNM        10A  O  2  2COLOR(WHT)
+     A                                  2 30'Item Master Maintenance'
+     A                                      COLOR(WHT)
+     A                                  2 70TIME
+     A                                      COLOR(WHT)
+     A                                  4  2'2=Edit 3=Copy 4=Delete 5=Display'
+     A                                      COLOR(BLU)
+     A                                  6  2'Opt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  6  9'ItmNo'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  6 16'Item Description'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  6 47'ItmQt'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  6 53'ItmPrc'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A            POSITM         5Y 0B  7  9EDTCDE(Z)
+     A            POSDSC        30A  B  7 16
+     A********************************************************
+     A          R ITMFTR
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(RED)
+     A                                 23 10'F6=Add'
+     A                                      COLOR(BLU)
+     A                                 23 17'F12=Cancel'
+     A                                      COLOR(RED)
+     A            MSG1          50A  O 24  2DSPATR(HI)
+     A********************************************************
+     A          R ITMWIN
+     A                                      OVERLAY
+     A                                      WINDOW(6 20 10 50)
+     A  20                                  WDWTITLE((*TEXT 'Add Item') +
+     A                                               (*COLOR WHT) +
+     A                                               (*DSPATR HI) +
+     A                                               *CENTER *TOP)
+     A  21                                  WDWTITLE((*TEXT 'Edit Item') +
+     A                                               (*COLOR WHT) +
+     A                                               (*DSPATR HI) +
+     A                                               *CENTER *TOP)
+     A  22                                  WDWTITLE((*TEXT 'Copy Item') +
+     A                                               (*COLOR WHT) +
+     A                                               (*DSPATR HI) +
+     A                                               *CENTER *TOP)
+     A  23                                  WDWTITLE((*TEXT 'Delete Item') +
+     A                                               (*COLOR WHT) +
+     A                                               (*DSPATR HI) +
+     A                                               *CENTER *TOP)
+     A  24                                  WDWTITLE((*TEXT 'Display Item') +
+     A                                               (*COLOR WHT) +
+     A                                               (*DSPATR HI) +
+     A                                               *CENTER *TOP)
+     A                                      WDWBORDER((*COLOR GRN) +
+     A                                                (*DSPATR RI) +
+     A                                                (*CHAR '...:::.:'))
+     A  14                                  CF08(08 'Confirm')
+     A                                      CF12(12 'Cancel')
+     A                                  2  2'Item Number     :'
+     A            WITMNO         5Y 0B  2 20EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  25                                  DSPATR(RI)
+     A  25                                  DSPATR(PC)
+     A  26                                  DSPATR(PR)
+     A N27                                  DSPATR(UL)
+     A                                      TEXT('Item Number')
+     A                                  3  2'Item Description:'
+     A            WITMDS        30A  B  3 20DSPATR(HI)
+     A  28                                  DSPATR(RI)
+     A  28                                  DSPATR(PC)
+     A  29                                  DSPATR(PR)
+     A N30                                  DSPATR(UL)
+     A                                      TEXT('Item Description')
+     A                                  4  2'Item Quantity   :'
+     A            WITMQT         5Y 0B  4 20EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A  32                                  DSPATR(PR)
+     A N33                                  DSPATR(UL)
+     A                                  5  2'Item Price      :'
+     A            WITMPR         5Y 0B  5 20EDTCDE(Z)
+     A                                      DSPATR(HI)
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A  35                                  DSPATR(PR)
+     A N36                                  DSPATR(UL)
+     A                                      TEXT('Item Quantity')
+     A                                  8  2'F12=Cancel'
+     A                                      COLOR(RED)
+     A            MSG2          40A  O  9  2DSPATR(HI)

@@ -1,0 +1,32 @@
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R SCRN1
+     A                                      CF03(03 'Exit')
+     A                                      CF12(12 'Cancel')
+     A                                  1  2'STRINGR'
+     A                                      COLOR(WHT)
+     A                                  1 35'Programmers.ai'
+     A                                      COLOR(WHT)
+     A                                  1 70DATE
+     A                                      EDTWRD('  /  /  ')
+     A                                      COLOR(WHT)
+     A            USERNM        10A  O  2  2COLOR(WHT)
+     A                                  2 35'Reverse String'
+     A                                      COLOR(WHT)
+     A                                  2 70TIME
+     A                                      COLOR(WHT)
+     A                                  6  5'Input String :'
+     A            INSTRING      30A  B  6 21DSPATR(HI)
+     A  50                                  DSPATR(RI)
+     A  50                                  DSPATR(PC)
+     A  49                                  COLOR(RED)
+     A                                  7  5'Alignment    :'
+     A            ALIGNMENT      1A  B  7 21DSPATR(HI)
+     A  51                                  DSPATR(RI)
+     A  51                                  DSPATR(PC)
+     A  48                                  COLOR(RED)
+     A                                  7 25'Alignment R=Right,C=Center,L=Left'
+     A                                  8  5'Output String:'
+     A            OUTSTRING     60A  O  8 21DSPATR(HI)
+     A                                 23  2'F3=Exit F12=Cancel'
+     A                                      COLOR(RED)
+     A            MSG1          50A  O 24  2DSPATR(HI)
